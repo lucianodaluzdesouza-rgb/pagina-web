@@ -1,117 +1,243 @@
-
 <!DOCTYPE html>
 <html lang="pt-br">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Blog</title>
+    <title>Meu Blog Tech - Posts Maiores</title>
     <style>
+        :root {
+            --bg-body: #121212;
+            --bg-container: #1e1e1e;
+            --bg-header: #0f253e;
+            --border-color: #2c4d75;
+            --text-primary: #e0e0e0;
+            --accent-color: #4da6ff;
+            --accent-hover: #80c0ff;
+            --bg-button: #2a2a2a;
+            --bg-button-hover: #3a3a3a;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-body);
+            color: var(--text-primary);
+            font-family: Arial, sans-serif;
+            padding: 30px 0;
+        }
+
+        /* Cabeçalho Maior */
         header {
-            background-color: #183C63;
-            color: #FFFFFF;
+            background-color: var(--bg-header);
+            color: #ffffff;
             text-align: center;
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 16px;
+            max-width: 1000px;
+            margin: 0 auto 30px auto;
+            padding: 32px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
         }
 
+        header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 12px;
+        }
+
+        header p {
+            color: #b0c4de;
+            font-size: 1.2rem;
+        }
+
+        /* Área dos Posts */
         main {
-            background-color: #FFFFFF;
-            color: #183C63;
-            max-width: 800px;
+            background-color: var(--bg-container);
+            max-width: 1000px;
             margin: 0 auto;
-            padding: 16px;
-        }
-        article{
-            display: flex;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
         }
 
+        /* Posts Expandidos */
+        article {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            justify-content: space-between;
+            border: 1px solid var(--border-color);
+            background-color: #181818;
+            padding: 30px;
+            border-radius: 12px;
+            min-height: 380px;
+        }
+
+        /* Imagem Maior */
         img {
-            width: 80px;
-            height: 80px;
+            width: 120px;
+            height: 120px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+        }
+
+        article h2 {
+            margin-bottom: 12px;
+            color: #ffffff;
+            font-size: 1.6rem;
         }
 
         .artigo-autor {
             font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+        }
+
+        article p {
+            margin-bottom: 20px;
+            line-height: 1.6;
+            font-size: 1.1rem;
+        }
+
+        article a {
+            color: var(--accent-color);
+            font-weight: bold;
+            text-decoration: underline;
+        }
+
+        article a:hover {
+            color: var(--accent-hover);
+        }
+
+        /* Botões Maiores */
+        .botoes-container {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: auto;
+        }
+
+        button {
+            background-color: var(--bg-button);
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+            padding: 12px 24px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+
+        button:hover {
+            background-color: var(--bg-button-hover);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        @media (max-width: 768px) {
+            main {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
 
 <body>
+
     <header>
-        <h1>Meu blog tech</h1>
+        <h1>Meu Blog Tech</h1>
         <p>Vou compartilhar conhecimentos sobre tecnologia e programação</p>
     </header>
+
     <main>
+        <!-- Post 1 -->
         <article>
-            <img src="imagem-blog.png"
-                alt="Logotipo conceitual de tecnologia e educação: um livro aberto de onde emerge um cérebro digital brilhante, cercado por ícones de Wi-Fi, circuitos e lâmpada de ideia. Cores em tons de azul e branco.">
+            <img src="imagem.jpg" alt="Logotipo de tecnologia">
             <div>
                 <h2>Meu primeiro post</h2>
                 <p class="artigo-autor">Por: Alunos do integral</p>
-                <p>Boas-vindas ao meu novo blog! Aqui vou compartilhar dicas de programação e curiosidades da área de
-                    tecnologia.</p>
+                <p>Boas-vindas ao meu novo blog! Aqui vou compartilhar dicas de programação e curiosidades da área de tecnologia.</p>
+            </div>
+            <div class="botoes-container">
                 <button>❤️ <span>0</span></button>
                 <button>👍 <span>0</span></button>
             </div>
         </article>
+
+        <!-- Post 2 -->
         <article>
-            <img src="imagem-blog.png"
-                alt="Logotipo conceitual de tecnologia e educação: um livro aberto de onde emerge um cérebro digital brilhante, cercado por ícones de Wi-Fi, circuitos e lâmpada de ideia. Cores em tons de azul e branco.">
+            <img src="imagem1.jpg" alt="Logotipo de tecnologia">
             <div>
                 <h2>Meu segundo post</h2>
                 <p class="artigo-autor">Por: Alunos do integral</p>
-                <p>Boas-vindas ao meu novo blog! Aqui vou compartilhar dicas de programação e curiosidades da área de
-                    tecnologia.</p>
+                <p>Entender a lógica de programação é o primeiro passo para criar projetos incríveis no mundo dos softwares!</p>
+            </div>
+            <div class="botoes-container">
+                <button>❤️ <span>0</span></button>
+                <button>👍 <span>0</span></button>
+            </div>
+        </article>
+
+        <!-- Post 3 -->
+        <article>
+            <img src="imagem2.jpg" alt="Logotipo de tecnologia">
+            <div>
+                <h2>Meu terceiro post</h2>
+                <p class="artigo-autor">Por: Alunos do integral</p>
+                <p>O HTML dá a estrutura, o CSS deixa estiloso e o JavaScript cria a interatividade da página.</p>
+            </div>
+            <div class="botoes-container">
+                <button>❤️ <span>0</span></button>
+                <button>👍 <span>0</span></button>
+            </div>
+        </article>
+
+        <!-- Post 4 -->
+        <article>
+            <img src="imagem3.jpg" alt="Logotipo de tecnologia">
+            <div>
+                <h2>Meu quarto post</h2>
+                <p class="artigo-autor">Por: Alunos do integral</p>
+                <p>Quer praticar programação web gratuitamente? Visite o site <a href="https://www.w3schools.com" target="_blank">W3Schools</a> para aprender com tutoriais práticos.</p>
+            </div>
+            <div class="botoes-container">
                 <button>❤️ <span>0</span></button>
                 <button>👍 <span>0</span></button>
             </div>
         </article>
     </main>
-</body>
-<script>
-    const botoes = document.querySelectorAll("button");
 
-    botoes.forEach(function (botao) {
-        let curtiu = false;
-        botao.addEventListener("click", botaoClicado);
-        function botaoClicado() {
-            console.log("fui clicado");
-            let texto = botao.querySelector("span");
-            if (curtiu === false){
-                texto.textContent++;
-                curtiu = true;
-            } else{
-                texto.textContent--;
-                curtiu = false;
+    <script>
+        const botoes = document.querySelectorAll("button");
+
+        botoes.forEach(function (botao) {
+            let curtiu = false;
+            botao.addEventListener("click", botaoClicado);
+
+            function botaoClicado() {
+                let texto = botao.querySelector("span");
+                if (!curtiu) {
+                    texto.textContent++;
+                    curtiu = true;
+                } else {
+                    texto.textContent--;
+                    curtiu = false;
+                }
             }
-        }
-    })
+        });
+    </script>
 
-
-</script>
+</body>
 
 </html>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
